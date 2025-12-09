@@ -1,0 +1,268 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Data Processing API",
+    "version": "1.0.0",
+    "description": "API for processing and retrieving sensor data"
+  },
+  "host": "localhost:8280",
+  "basePath": "/data/1.0.0",
+  "schemes": ["http"],
+  "securityDefinitions": {
+    "Bearer": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header"
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "paths": {
+    "/sensor-data": {
+      "post": {
+        "summary": "Write Sensor Data",
+        "description": "Write sensor data point",
+        "operationId": "writeSensorData",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "sensorDataPoint",
+            "description": "Sensor data point",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SensorDataPoint"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sensor data written successfully",
+            "schema": {
+              "$ref": "#/definitions/ApiResponse"
+            }
+          },
+          "400": {
+            "description": "Error writing sensor data"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/sensor-data/{deviceId}": {
+      "get": {
+        "summary": "Get Sensor Data by Device",
+        "description": "Retrieve sensor data for specific device",
+        "operationId": "getSensorDataByDevice",
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "name": "deviceId",
+            "in": "path",
+            "description": "Device ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "hours",
+            "in": "query",
+            "description": "Number of hours to retrieve",
+            "required": false,
+            "type": "integer",
+            "default": 24
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sensor data",
+            "schema": {
+              "$ref": "#/definitions/SensorDataResponse"
+            }
+          },
+          "400": {
+            "description": "Error retrieving sensor data"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/sensor-data/type/{sensorType}": {
+      "get": {
+        "summary": "Get Sensor Data by Type",
+        "description": "Retrieve sensor data for specific sensor type",
+        "operationId": "getSensorDataByType",
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "name": "sensorType",
+            "in": "path",
+            "description": "Sensor type",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "hours",
+            "in": "query",
+            "description": "Number of hours to retrieve",
+            "required": false,
+            "type": "integer",
+            "default": 24
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sensor data",
+            "schema": {
+              "$ref": "#/definitions/SensorDataResponse"
+            }
+          },
+          "400": {
+            "description": "Error retrieving sensor data"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/analytics/{deviceId}/{sensorType}": {
+      "get": {
+        "summary": "Get Data Analytics",
+        "description": "Retrieve analytics for specific device and sensor type",
+        "operationId": "getDataAnalytics",
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "name": "deviceId",
+            "in": "path",
+            "description": "Device ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "sensorType",
+            "in": "path",
+            "description": "Sensor type",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "hours",
+            "in": "query",
+            "description": "Number of hours to analyze",
+            "required": false,
+            "type": "integer",
+            "default": 24
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Analytics data",
+            "schema": {
+              "$ref": "#/definitions/AnalyticsResponse"
+            }
+          },
+          "400": {
+            "description": "Error retrieving analytics"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "SensorDataPoint": {
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "string"
+        },
+        "sensorName": {
+          "type": "string"
+        },
+        "sensorType": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number",
+          "format": "double"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["deviceId", "sensorType", "value", "unit"]
+    },
+    "SensorDataResponse": {
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "string"
+        },
+        "sensorType": {
+          "type": "string"
+        },
+        "hours": {
+          "type": "integer"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SensorDataPoint"
+          }
+        }
+      }
+    },
+    "AnalyticsResponse": {
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "string"
+        },
+        "sensorType": {
+          "type": "string"
+        },
+        "hours": {
+          "type": "integer"
+        },
+        "average": {
+          "type": "number",
+          "format": "double"
+        },
+        "max": {
+          "type": "number",
+          "format": "double"
+        },
+        "min": {
+          "type": "number",
+          "format": "double"
+        }
+      }
+    },
+    "ApiResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

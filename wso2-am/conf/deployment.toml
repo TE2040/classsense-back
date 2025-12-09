@@ -1,0 +1,47 @@
+[server]
+hostname = "localhost"
+node_ip = "127.0.0.1"
+server_role = "default"
+
+[super_admin]
+username = "admin"
+password = "admin"
+create_admin_account = true
+
+[user_store]
+type = "database_unique_id"
+
+[database.apim_db]
+type = "postgre"
+url = "jdbc:postgresql://postgres:5432/iotdb"
+username = "iotuser"
+password = "iotpass"
+driver = "org.postgresql.Driver"
+
+[database.shared_db]
+type = "postgre"
+url = "jdbc:postgresql://postgres:5432/iotdb"
+username = "iotuser"
+password = "iotpass"
+driver = "org.postgresql.Driver"
+
+[keystore.tls]
+file_name = "wso2carbon.jks"
+type = "JKS"
+password = "wso2carbon"
+alias = "wso2carbon"
+key_password = "wso2carbon"
+
+[truststore]
+file_name = "client-truststore.jks"
+type = "JKS"
+password = "wso2carbon"
+
+[apim.analytics]
+enable = false
+
+[apim.key_manager]
+enable_apikey_subscription_validation = true
+
+[apim.gateway]
+enable = true

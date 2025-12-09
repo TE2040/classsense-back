@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  wso2am:
+    image: wso2/wso2am:4.2.0
+    container_name: iot-wso2am
+    ports:
+      - "9443:9443"   # Management Console
+      - "9763:9763"   # Servlet HTTP Port
+      - "8280:8280"   # Gateway HTTP Port
+      - "8243:8243"   # Gateway HTTPS Port
+    environment:
+      - JAVA_OPTS=-Xms1024m -Xmx2048m
+    volumes:
+      - wso2am_runtime:/home/wso2carbon/wso2am-4.2.0/repository/deployment/server
+      - ./wso2-am/conf:/home/wso2carbon/wso2am-4.2.0/repository/conf
+    networks:
+      - iot-network
+    depends_on:
+      - postgres
+      - redis
+
+networks:
+  iot-network:
+    external: true
+
+volumes:
+  wso2am_runtime:

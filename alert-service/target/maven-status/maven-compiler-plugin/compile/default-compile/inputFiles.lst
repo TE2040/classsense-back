@@ -1,0 +1,5 @@
+/home/user1/projects/classsense/backend/alert-service/src/main/java/com/iot/alert/repository/AlertRepository.java
+/home/user1/projects/classsense/backend/alert-service/src/main/java/com/iot/alert/controller/AlertController.java
+/home/user1/projects/classsense/backend/alert-service/src/main/java/com/iot/alert/AlertServiceApplication.java
+/home/user1/projects/classsense/backend/alert-service/src/main/java/com/iot/alert/service/AlertProcessingService.java
+/home/user1/projects/classsense/backend/alert-service/src/main/java/com/iot/alert/model/Alert.java

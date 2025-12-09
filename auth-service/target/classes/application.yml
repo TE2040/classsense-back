@@ -1,0 +1,27 @@
+server:
+  port: 8081 # Standard port for auth service
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/iotdb # Assuming DB name is iotdb
+    username: iotuser                             # Assuming username from dump
+    password: iotpass                             # Assuming password from dump
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate # Or 'none' if you rely entirely on the imported schema. 'update' can be risky in production.
+    show-sql: true       # Good for development
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect # Important for PostgreSQL
+
+# Example JWT configuration (adjust secret)
+jwt:
+  secret: mySecretKeyForJWTTokenGenerationAndValidation # CHANGE THIS IN PRODUCTION!
+  expiration: 86400000 # 24 hours
+
+logging:
+  level:
+    com.iot.auth: DEBUG # Enable debug logging for your package

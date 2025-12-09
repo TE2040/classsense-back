@@ -1,0 +1,5 @@
+com/iot/alert/service/AlertProcessingService.class
+com/iot/alert/repository/AlertRepository.class
+com/iot/alert/model/Alert.class
+com/iot/alert/controller/AlertController.class
+com/iot/alert/AlertServiceApplication.class
